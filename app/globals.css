@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------- */
+/* Design tokens — "midnight screening" theme                       */
+/* A dark, cinema-inspired palette: navy-black background, marquee  */
+/* gold for primary accents, cinema crimson reserved for favorites. */
+/* ---------------------------------------------------------------- */
+:root {
+  --background: #0a0d14;
+  --surface: #131826;
+  --surface-elevated: #1a2133;
+  --border-subtle: #232b3f;
+  --foreground: #f3f1ea;
+  --muted: #93a0b8;
+  --gold: #e8b339;
+  --gold-soft: #f4cf72;
+  --crimson: #e6394f;
+  --crimson-soft: #ff6b80;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-border-subtle: var(--border-subtle);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-crimson: var(--crimson);
+  --color-crimson-soft: var(--crimson-soft);
+
+  --font-display: "Bebas Neue", "Arial Narrow", sans-serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-data: "JetBrains Mono", ui-monospace, monospace;
+}
+
+* {
+  border-color: var(--border-subtle);
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body);
+}
+
+/* Decorative film-sprocket strip — the page's signature motif, used as a
+   thin divider beneath the header and above the footer. */
+.film-strip {
+  height: 10px;
+  background-image: radial-gradient(circle, var(--background) 2.5px, var(--gold) 2.6px 3px, transparent 3.1px);
+  background-size: 22px 10px;
+  background-position: center;
+  background-color: var(--gold);
+  opacity: 0.55;
+}
+
+/* Smooth, restrained transitions everywhere interactive. */
+.transition-base {
+  transition: all 200ms ease;
+}
+
+/* Skeleton shimmer used by loading placeholders. */
+@keyframes shimmer {
+  0% {
+    background-position: -400px 0;
+  }
+  100% {
+    background-position: 400px 0;
+  }
+}
+
+.skeleton {
+  background-image: linear-gradient(
+    90deg,
+    var(--surface) 0px,
+    var(--surface-elevated) 40px,
+    var(--surface) 80px
+  );
+  background-size: 600px 100%;
+  animation: shimmer 1.6s ease-in-out infinite;
+}
+
+/* Custom scrollbar to match the dark theme. */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--surface-elevated);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--border-subtle);
+}
